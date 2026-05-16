@@ -1,0 +1,1552 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Odontológica | Estética Dental</title>
+  <meta name="description" content="Alinhadores, lentes de contato dental e clareamento em Campinas/SP. Agende sua avaliação com condições especiais para novos pacientes.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS (variáveis centrais)
+       Para trocar a identidade visual do cliente,
+       basta alterar os valores aqui.
+    ============================================= */
+   :root {
+  /* Cores principais (ajustadas para o logo) */
+  --color-primary:        #006b73;   /* verde-azulado / petróleo do logo */
+  --color-primary-dark:   #004f57;   /* versão mais escura para hover */
+  --color-primary-light:  #e6f3f4;   /* fundo claro com leve tom de verde-azulado */
+  --color-accent:         #d3a642;   /* dourado do dente/estrelas */
+  --color-accent-dark:    #b5882f;
+
+  /* Neutros */
+  --color-text:           #12313a;
+  --color-text-muted:     #5f6f79;
+  --color-bg:             #ffffff;
+  --color-bg-alt:         #f7fafc;
+  --color-border:         #d7e0e6;
+
+  /* Tipografia */
+  --font-heading:         'Poppins', sans-serif;
+  --font-body:            'Open Sans', sans-serif;
+
+  /* Espaçamentos de seção */
+  --section-padding-y:    80px;
+
+  /* Bordas e sombras */
+  --border-radius-card:   12px;
+  --shadow-card:          0 4px 20px rgba(0, 107, 115, 0.06);
+  --shadow-card-hover:    0 8px 30px rgba(0, 107, 115, 0.18);
+
+  /* Transições */
+  --transition-base:      0.25s ease;
+}
+
+    /* =============================================
+       RESET E BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.25;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    h3 { font-size: 1.2rem; }
+
+    p { color: var(--color-text-muted); }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--transition-base);
+    }
+
+    a:hover { color: var(--color-primary-dark); }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =============================================
+       UTILITÁRIOS CUSTOMIZADOS
+    ============================================= */
+    .section {
+      padding: var(--section-padding-y) 0;
+    }
+
+    .section-alt {
+      background-color: var(--color-bg-alt);
+    }
+
+    .section-primary {
+      background-color: var(--color-primary-light);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      font-size: 1.05rem;
+    }
+
+    .text-accent {
+      color: var(--color-accent);
+    }
+
+    /* =============================================
+       BOTÕES
+    ============================================= */
+    .btn {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.95rem;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 110, 138, 0.25);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover,
+    .btn-accent:focus {
+      background-color: var(--color-accent-dark);
+      border-color: var(--color-accent-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-lg {
+      padding: 0.9rem 2.2rem;
+      font-size: 1rem;
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: box-shadow var(--transition-base);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    .navbar-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--color-primary);
+    }
+
+    .navbar-brand:hover {
+      color: var(--color-primary-dark);
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--color-text) !important;
+      padding: 0.4rem 0.8rem !important;
+      transition: color var(--transition-base);
+    }
+
+    .nav-link:hover {
+      color: var(--color-accent) !important; /* em vez de primary */
+    }
+
+    .nav-link.nav-cta {
+      background-color: var(--color-primary);
+      color: #ffffff !important;
+      border-radius: 6px;
+      padding: 0.4rem 1rem !important;
+      margin-left: 0.5rem;
+    }
+
+    .nav-link.nav-cta:hover {
+      background-color: var(--color-primary-dark);
+      color: #ffffff !important;
+    }
+
+    .navbar-toggler {
+      border-color: var(--color-border);
+    }
+
+    .logo-img {
+  height: 44px;         /* aumenta/diminui se precisar */
+  width: auto;
+}
+
+    .logo-title {
+  font-family: "Times New Roman", Georgia, serif; /* serif para combinar com o logo */
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+    .logo-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      padding: 80px 0 60px;
+      background-color: var(--color-bg);
+      overflow: hidden;
+    }
+
+    .hero-title {
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title span {
+      color: var(--color-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust-badges {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-family: var(--font-heading);
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    .trust-badge i {
+      color: var(--color-primary);
+      font-size: 1rem;
+    }
+
+    .hero-image-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    /* =============================================
+       CARDS GENÉRICOS
+    ============================================= */
+    .custom-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-card);
+      padding: 2rem 1.75rem;
+      height: 100%;
+      transition: box-shadow var(--transition-base), transform var(--transition-base);
+      box-shadow: var(--shadow-card);
+    }
+
+    .custom-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .custom-card .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: var(--color-primary-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .custom-card .card-icon i {
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+
+    .custom-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .custom-card p {
+      font-size: 0.93rem;
+      margin-bottom: 0;
+    }
+
+    /* =============================================
+       TRATAMENTOS
+    ============================================= */
+    .treatment-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-card);
+      padding: 2rem 1.75rem;
+      height: 100%;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .treatment-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--color-primary);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .treatment-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .treatment-card:hover::before {
+      opacity: 1;
+    }
+
+    .treatment-card .treatment-icon {
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .treatment-highlight {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .treatment-card h3 {
+      margin-bottom: 0.4rem;
+    }
+
+    .treatment-card p {
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+
+    .treatment-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .treatment-card ul li {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .treatment-card ul li::before {
+      content: '\F26A'; /* Bootstrap Icons: check-circle */
+      font-family: 'bootstrap-icons';
+      color: var(--color-primary);
+      font-size: 0.9rem;
+    }
+
+    /* =============================================
+       DIFERENCIAIS
+    ============================================= */
+    .differentiator-card {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.75rem;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-card);
+      height: 100%;
+      box-shadow: var(--shadow-card);
+      transition: all var(--transition-base);
+    }
+
+    .differentiator-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .differentiator-icon {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background-color: var(--color-primary-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .differentiator-icon i {
+		font-size: 1.5rem;
+		color: var(--color-accent); /* antes estava var(--color-primary) */
+	}
+
+    .differentiator-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .differentiator-card p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* =============================================
+       DEPOIMENTOS
+    ============================================= */
+    .testimonial-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-card);
+      padding: 2rem 1.75rem;
+      height: 100%;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--color-primary-light);
+      position: absolute;
+      top: 0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 0.97rem;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--color-primary);
+      margin: 0;
+    }
+
+    .testimonial-stars {
+      color: var(--color-accent);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* =============================================
+       COMO FUNCIONA (STEPS)
+    ============================================= */
+    .steps-wrapper {
+      position: relative;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+    }
+
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      border: 2px solid var(--color-accent); /* novo */
+	  color: #ffffff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-content p {
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* =============================================
+       FAQ
+    ============================================= */
+    .accordion-button {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      padding: 1.2rem 1.5rem;
+      box-shadow: none !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--color-primary);
+      background-color: var(--color-primary-light);
+    }
+
+    .accordion-button::after {
+      filter: none;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      filter: none;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-card) !important;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-body {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      padding: 1rem 1.5rem 1.5rem;
+      background-color: var(--color-bg);
+    }
+
+    /* =============================================
+       FORMULÁRIO
+    ============================================= */
+    .contact-section {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    }
+
+    .contact-section h2,
+    .contact-section p.lead {
+      color: #ffffff;
+    }
+
+    .contact-section p.lead {
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+
+    .contact-form-card {
+      background-color: var(--color-bg);
+      border-radius: var(--border-radius-card);
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+	  border: 3.3	px solid rgba(211, 166, 66, 0.4); /* leve traço dourado */
+    }
+
+    .form-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--color-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control,
+    .form-select {
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      color: var(--color-text);
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(10, 110, 138, 0.15);
+      outline: none;
+    }
+
+    .form-privacy {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .whatsapp-cta {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      margin-top: 1.5rem;
+    }
+
+    .whatsapp-cta a {
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .whatsapp-cta a:hover {
+      color: var(--color-accent);
+    }
+
+    /* =============================================
+       LOCALIZAÇÃO
+    ============================================= */
+    .location-info p {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .location-info i {
+      color: var(--color-primary);
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .map-wrapper {
+      border-radius: var(--border-radius-card);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+    }
+
+    /* =============================================
+       WHATSAPP FLUTUANTE
+    ============================================= */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 9999;
+      width: 56px;
+      height: 56px;
+      background-color: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+      transition: all var(--transition-base);
+    }
+
+    .whatsapp-float:hover {
+      background-color: #1ebe5d;
+      transform: scale(1.08);
+    }
+
+    .whatsapp-float i {
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      background-color: var(--color-text);
+      color: rgba(255,255,255,0.6);
+      padding: 2.5rem 0;
+      font-size: 0.88rem;
+    }
+
+    .site-footer a {
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition-base);
+    }
+
+    .site-footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    /* =============================================
+       RESPONSIVIDADE
+    ============================================= */
+    @media (max-width: 767.98px) {
+      :root {
+        --section-padding-y: 56px;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        margin: 0 auto 1.75rem;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .hero-trust-badges {
+        justify-content: center;
+      }
+
+      .hero-image-wrapper {
+        margin-top: 2.5rem;
+      }
+
+      .hero-image-wrapper img {
+        height: 300px;
+      }
+
+      .contact-form-card {
+        padding: 2rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <!-- LOGO -->
+    <a class="navbar-brand d-flex align-items-center" href="#hero">
+      <img
+        src="logotipo.png"
+        alt="Smile Design Clínica Odontológica"
+        class="logo-img me-2">
+      <span class="logo-text">
+        <span class="logo-title">Smile Design</span>
+        <span class="logo-subtitle">Clínica Odontológica</span>
+      </span>
+    </a>
+    <!-- /LOGO -->
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMenu"
+      aria-controls="navbarMenu"
+      aria-expanded="false"
+      aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#tratamentos">Tratamentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#diferenciais">Por que nós</a></li>
+        <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">Dúvidas</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="#contato">Agendar avaliação</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- ================================================
+       HERO
+  ================================================ -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+		<p class="text-accent fw-semibold mb-2" style="letter-spacing: .18em; text-transform: uppercase; font-size: .78rem;">
+			ESTÉTICA DENTAL PREMIUM
+		</p>
+		<h1 class="hero-title">
+			Seu novo sorriso começa aqui <span>em Campinas</span>
+		</h1>
+          <p class="hero-subtitle">
+            Tratamentos estéticos com alinhadores, lentes de contato dental e clareamento para quem quer mais autoconfiança e presença — com condições especiais para novos pacientes.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contato" class="btn btn-primary btn-lg">
+              Agendar avaliação agora
+            </a>
+            <a href="https://wa.me/SEU_NUMERO" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp me-2"></i>WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-trust-badges">
+            <span class="trust-badge">
+              <i class="bi bi-geo-alt-fill"></i> Campinas/SP
+            </span>
+            <span class="trust-badge">
+              <i class="bi bi-person-check-fill"></i> Equipe especializada
+            </span>
+            <span class="trust-badge">
+              <i class="bi bi-stars"></i> Tecnologia de ponta
+            </span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-image-wrapper">
+            <!-- Substituir pelo caminho real da imagem do cliente -->
+            <img
+              src="hero1.png"
+              alt="Jovem com sorriso bonito após tratamento estético dental em Campinas">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ================================================
+         BENEFÍCIOS
+    ================================================ -->
+    <section id="beneficios" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Mais que um sorriso bonito, uma presença que se destaca</h2>
+          <p>
+            Cuidar do sorriso não é só estética: é se sentir seguro ao falar, rir e se apresentar no trabalho ou em encontros sociais. Cada tratamento é planejado para combinar saúde, harmonia e naturalidade.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-emoji-smile"></i>
+              </div>
+              <h3>Autoconfiança no dia a dia</h3>
+              <p>Fale, sorria e se apresente sem se preocupar em esconder os dentes.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-clipboard2-check"></i>
+              </div>
+              <h3>Planejamento personalizado</h3>
+              <p>Tratamentos pensados para o seu rosto, seu estilo de vida e suas expectativas.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-award"></i>
+              </div>
+              <h3>Resultados naturais</h3>
+              <p>O foco é um sorriso bonito, harmônico e com aparência natural. Nada artificial.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-credit-card"></i>
+              </div>
+              <h3>Condições facilitadas</h3>
+              <p>Opções de pagamento que ajudam você a começar seu tratamento o quanto antes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         TRATAMENTOS
+    ================================================ -->
+    <section id="tratamentos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tratamentos estéticos que transformam seu sorriso</h2>
+          <p>
+            Tecnologia e experiência reunidas para oferecer os principais tratamentos de estética dental em um só lugar, em Campinas.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Alinhadores -->
+          <div class="col-lg-4">
+            <div class="treatment-card">
+              <div class="treatment-icon">
+                <i class="bi bi-align-center"></i>
+              </div>
+              <h3>Alinhadores transparentes</h3>
+              <p class="treatment-highlight">Alinhe seus dentes com conforto e discrição.</p>
+              <p>
+                Os alinhadores corrigem o posicionamento dos dentes sem o visual metálico do aparelho tradicional. Ideais para quem quer alinhar o sorriso com mais discrição e praticidade.
+              </p>
+              <ul>
+                <li>Quase invisíveis ao falar e sorrir</li>
+                <li>Removíveis para comer e higienizar</li>
+                <li>Planejamento digital do tratamento</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Lentes -->
+          <div class="col-lg-4">
+            <div class="treatment-card">
+              <div class="treatment-icon">
+                <i class="bi bi-gem"></i>
+              </div>
+              <h3>Lentes de contato dental</h3>
+              <p class="treatment-highlight">Harmonia e simetria no seu sorriso.</p>
+              <p>
+                Laminados ultrafinos aplicados sobre os dentes para corrigir cor, formato e imperfeições. Uma opção para quem busca um sorriso mais alinhado e esteticamente marcante.
+              </p>
+              <ul>
+                <li>Correção de forma, tamanho e pequenas falhas</li>
+                <li>Aparência natural, sem exageros</li>
+                <li>Simulação digital do resultado</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Clareamento -->
+          <div class="col-lg-4">
+            <div class="treatment-card">
+              <div class="treatment-icon">
+                <i class="bi bi-brightness-high"></i>
+              </div>
+              <h3>Clareamento dental</h3>
+              <p class="treatment-highlight">Brancura na medida certa para o seu sorriso.</p>
+              <p>
+                Tratamentos supervisionados por dentistas, com protocolos seguros para destacar a cor dos dentes sem comprometer a saúde do esmalte.
+              </p>
+              <ul>
+                <li>Protocolos seguros e personalizados</li>
+                <li>Opções em consultório e domiciliar</li>
+                <li>Foco em resultado estético sem exageros</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         DIFERENCIAIS
+    ================================================ -->
+    <section id="diferenciais" class="section section-primary">
+      <div class="container">
+        <div class="section-header">
+          <h2>Por que escolher esta clínica em Campinas?</h2>
+          <p>
+            Você não está escolhendo apenas um tratamento, mas um lugar de confiança para cuidar do seu sorriso.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="differentiator-card">
+              <div class="differentiator-icon">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div>
+                <h3>Localização estratégica</h3>
+                <p>
+                  Fácil acesso para quem mora ou trabalha em Campinas, com estrutura pensada para o seu conforto desde a chegada.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="differentiator-card">
+              <div class="differentiator-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <div>
+                <h3>Equipe especializada</h3>
+                <p>
+                  Profissionais experientes em alinhadores, lentes e clareamento, preparados para orientar cada etapa com clareza.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="differentiator-card">
+              <div class="differentiator-icon">
+                <i class="bi bi-cpu"></i>
+              </div>
+              <div>
+                <h3>Tecnologia de ponta</h3>
+                <p>
+                  Equipamentos modernos para diagnóstico e planejamento, garantindo mais previsibilidade, conforto e segurança.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="differentiator-card">
+              <div class="differentiator-icon">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div>
+                <h3>Atendimento humanizado</h3>
+                <p>
+                  Da avaliação ao acompanhamento pós-tratamento, o foco é você se sentir seguro, informado e bem cuidado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         DEPOIMENTOS
+    ================================================ -->
+    <section id="depoimentos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pacientes que já transformaram o próprio sorriso</h2>
+          <p>
+            Depoimentos reais de quem investiu em estética dental e hoje se sente mais confiante ao sorrir.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="testimonial-text">
+                "Sempre tive vergonha de sorrir em fotos. Depois dos alinhadores, me sinto muito mais confiante no trabalho e nas redes sociais."
+              </p>
+              <p class="testimonial-author">Mariana S., 27 anos — Campinas/SP</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="testimonial-text">
+                "O atendimento foi muito transparente, entendi todas as etapas e hoje me sinto muito mais seguro com meu sorriso."
+              </p>
+              <p class="testimonial-author">Lucas M., 32 anos — Campinas/SP</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="testimonial-text">
+                "Fiz clareamento e lentes em alguns dentes da frente. O resultado ficou natural, exatamente como eu queria."
+              </p>
+              <p class="testimonial-author">Ana P., 34 anos — Campinas/SP</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         COMO FUNCIONA
+    ================================================ -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-5">
+            <h2 class="mb-3">Do primeiro contato ao seu novo sorriso</h2>
+            <p>
+              Um processo simples, transparente e pensado para que você entenda cada etapa antes de qualquer decisão.
+            </p>
+            <a href="#contato" class="btn btn-primary mt-3">
+              Agendar minha avaliação
+            </a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="steps-wrapper">
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h3>Contato e agendamento</h3>
+                  <p>Preencha o formulário ou fale pelo WhatsApp para marcar sua avaliação inicial.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h3>Avaliação e planejamento</h3>
+                  <p>Avaliamos seu sorriso, entendemos suas expectativas e indicamos as melhores opções.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h3>Início do tratamento</h3>
+                  <p>Com o plano definido, você começa o tratamento com toda orientação necessária.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <h3>Acompanhamento e manutenção</h3>
+                  <p>Acompanhamos sua evolução e orientamos sobre cuidados para manter o resultado.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         FAQ
+    ================================================ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Dúvidas frequentes</h2>
+          <p>Respostas para as perguntas mais comuns sobre tratamentos estéticos dentais.</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1"
+                    aria-expanded="true"
+                    aria-controls="faq1">
+                    Como saber qual tratamento é o mais indicado para mim?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    A indicação depende de uma avaliação presencial. Em muitos casos, é possível combinar diferentes tratamentos — como alinhadores, clareamento e lentes — para alcançar o melhor resultado estético e funcional para o seu caso específico.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2"
+                    aria-expanded="false"
+                    aria-controls="faq2">
+                    Os alinhadores transparentes doem?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Pode haver um leve desconforto nos primeiros dias de cada troca de alinhador, o que é esperado pela movimentação dos dentes. Essa sensação diminui à medida que o tratamento avança e você se adapta ao processo.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3"
+                    aria-expanded="false"
+                    aria-controls="faq3">
+                    Quanto tempo dura um tratamento com alinhadores?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    O tempo varia conforme a complexidade do caso. Alguns sorrisos podem ser corrigidos em poucos meses, enquanto outros demandam um período maior. Na avaliação, é possível ter uma estimativa mais precisa para a sua situação.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq4"
+                    aria-expanded="false"
+                    aria-controls="faq4">
+                    Lentes de contato dental estragam os dentes?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Quando bem indicadas e executadas por profissionais qualificados, as lentes de contato dental respeitam a estrutura dos dentes. Por isso, o planejamento cuidadoso antes do procedimento é uma etapa fundamental.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq5"
+                    aria-expanded="false"
+                    aria-controls="faq5">
+                    O clareamento dental estraga o esmalte?
+                  </button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Quando realizado com acompanhamento profissional e produtos adequados, o clareamento segue protocolos seguros e controlados. É importante evitar produtos caseiros ou sem orientação de um dentista.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq6"
+                    aria-expanded="false"
+                    aria-controls="faq6">
+                    É possível parcelar os tratamentos?
+                  </button>
+                </h3>
+                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    A clínica oferece condições especiais e opções de pagamento facilitado para novos pacientes. Os detalhes são apresentados de forma transparente durante a avaliação, de acordo com o tratamento escolhido.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CONTATO / FORMULÁRIO
+    ================================================ -->
+    <section id="contato" class="section contact-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <h2>Pronto para dar o próximo passo no seu sorriso?</h2>
+        <p class="lead">
+          Preencha seus dados e a equipe entrará em contato para agendar sua avaliação, com condições especiais para novos pacientes.
+        </p>
+        <p class="whatsapp-cta">
+          <i class="bi bi-whatsapp me-2"></i>
+          Prefere falar agora? <a href="https://wa.me/SEU_NUMERO" target="_blank" rel="noopener">Clique aqui e fale pelo WhatsApp.</a>
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="contact-form-card">
+          <!-- IMPORTANTE: action e method -->
+          <form action="enviar-formulario.php" method="post" novalidate>
+            <div class="mb-3">
+              <label for="nome" class="form-label">Nome completo *</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nome"
+                name="nome"
+                placeholder="Seu nome"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="telefone" class="form-label">Telefone (WhatsApp) *</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="telefone"
+                name="telefone"
+                placeholder="(19) 90000-0000"
+                required>
+            </div>
+
+            <div class="mb-4">
+              <label for="tratamento" class="form-label">Tratamento de interesse *</label>
+              <select class="form-select" id="tratamento" name="tratamento" required>
+                <option value="" selected disabled>Selecione uma opção</option>
+                <option value="Alinhadores transparentes">Alinhadores transparentes</option>
+                <option value="Lentes de contato dental">Lentes de contato dental</option>
+                <option value="Clareamento dental">Clareamento dental</option>
+                <option value="Ainda não sei / quero orientação">Ainda não sei / quero orientação</option>
+              </select>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Quero agendar minha avaliação
+              </button>
+            </div>
+
+            <p class="form-privacy mt-3">
+              <i class="bi bi-lock-fill"></i>
+              Seus dados são usados apenas para contato e estão protegidos.
+            </p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ================================================
+         LOCALIZAÇÃO
+    ================================================ -->
+    <section id="localizacao" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Atendimento em Campinas/SP</h2>
+          <p>Estamos em um endereço de fácil acesso para quem mora ou trabalha na cidade.</p>
+        </div>
+
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="location-info">
+              <p>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span><strong>Endereço:</strong> Rua Exemplo, 123 — Bairro, Campinas/SP</span>
+              </p>
+              <p>
+                <i class="bi bi-clock-fill"></i>
+                <span><strong>Atendimento:</strong> Segunda a sexta, 8h às 19h (ajustar com o cliente)</span>
+              </p>
+              <p>
+                <i class="bi bi-telephone-fill"></i>
+                <span><strong>Telefone:</strong> <a href="tel:+5500000000000">(00) 0000-0000</a></span>
+              </p>
+              <p>
+                <i class="bi bi-whatsapp"></i>
+                <span><strong>WhatsApp:</strong> <a href="https://wa.me/SEU_NUMERO" target="_blank" rel="noopener">(00) 00000-0000</a></span>
+              </p>
+            </div>
+            <a href="#contato" class="btn btn-primary mt-3">
+              Agendar avaliação
+            </a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="map-wrapper">
+              <!-- Substituir pelo embed real do Google Maps -->
+              <iframe
+                src="https://www.google.com/maps/embed?pb=ENDERECO_EMBED"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Localização da clínica em Campinas">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <p class="footer-brand">Smile Design</p>
+          <p class="mb-0">CRO Responsável Técnico: [Número do CRO]</p>
+          <p class="mb-0">© <span id="ano-atual"></span> Smile Design. Todos os direitos reservados.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/politica-de-privacidade" class="me-3">Política de Privacidade</a>
+          <a href="/termos-de-uso">Termos de Uso</a>
+        </div>
+      </div>
+ 	<span>Desenvolvido com 💪 para resultados reais — <a href="https://www.instagram.com/fitweb.pro" target="_blank" rel="noopener">Fit Web Pro</a></span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Flutuante -->
+  <a href="https://wa.me/SEU_NUMERO"
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener"
+     aria-label="Falar pelo WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Atualiza o ano do footer automaticamente
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+    // Adiciona sombra na navbar ao rolar
+    const navbar = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
